@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  document-rag:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./demo_images:/app/demo_images
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    container_name: document-rag-app
